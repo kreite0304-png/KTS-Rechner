@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>KTS Stückzahl Rechner</title>
+<style>
+:root{--p:#9ca3af;--pl:rgba(156,163,175,.14);--bg:#09090b;--c:#141417;--in:#202024;--t:#fafafa;--tm:#a1a1aa;--b:#323238;--yb:#facc15;--yt:#09090b}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:16px;background:var(--bg);min-height:100vh;color:var(--t);display:flex;justify-content:center;align-items:flex-start}
+.box{width:100%;max-width:420px;background:var(--c);border-radius:24px;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,.75);border:1px solid #27272a}
+.hdr{background:linear-gradient(135deg,#18181b,#3f3f46);padding:22px 24px;text-align:center;border-bottom:1px solid #27272a}
+.badge{display:inline-block;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;color:#e4e4e7}
+h1{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:#fff}
+.cnt{padding:22px}.fg{margin-bottom:16px}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--tm)}
+input{width:100%;padding:14px 16px;font-size:1.05rem;font-weight:600;color:#fff;border:2px solid var(--b);border-radius:14px;background:var(--in);transition:.2s;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input::placeholder{color:#71717a}
+input:focus{outline:none;border-color:#d4d4d8;background:#18181b;box-shadow:0 0 0 4px rgba(212,212,216,.15)}
+.frow{display:flex;gap:8px;align-items:stretch}
+.fbtn{padding:14px 16px;background:var(--in);border:2px solid var(--b);border-radius:14px;color:#e4e4e7;font-size:1rem;font-weight:700;cursor:pointer;transition:.15s}
+.fbtn.act{background:var(--yb);border-color:var(--yb);color:var(--yt)}
+#fak{width:145px;text-align:center;padding:14px 10px;font-size:.98rem}
+.res{margin-top:20px;padding:20px;background:#101013;border-radius:18px;text-align:center;border:1px solid #27272a}
+.lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--tm);font-weight:700}
+.val{font-size:3rem;font-weight:900;letter-spacing:-.03em;margin:4px 0;line-height:1.1}
+.pw{width:100%;height:14px;background:#27272a;border-radius:99px;overflow:hidden;margin:14px 0}
+.pb{height:100%;width:0%;background:#ef4444;border-radius:99px;transition:width .4s cubic-bezier(.4,0,.2,1),background-color .4s}
+.st{font-size:.92rem;font-weight:600;color:#d4d4d8;line-height:1.6}
+.hy{display:inline-block;background:var(--yb);color:var(--yt);padding:3px 10px;border-radius:8px;font-weight:800;margin:2px 0}
+.hyl{display:inline-block;background:var(--yb);color:var(--yt);padding:4px 16px;border-radius:12px}
+.bsw{width:100%;margin-top:16px;padding:14px;background:var(--pl);border:1.5px solid #52525b;border-radius:14px;color:#e4e4e7;font-size:.92rem;font-weight:700;cursor:pointer;transition:.15s}
+.bsw:active{transform:scale(.98);background:rgba(156,163,175,.25)}
+.sws{display:none;margin-top:14px;padding:18px;background:#101013;border:2px solid #52525b;border-radius:18px}
+.swr{margin-top:14px;padding:14px;background:var(--c);border-radius:14px;border:1px solid #27272a;text-align:center}
+.swv{font-size:2.1rem;font-weight:800;color:#f4f4f5;margin:6px 0}
+.bsv{width:100%;margin-top:16px;padding:15px;background:linear-gradient(135deg,#16a34a,#15803d);border:none;border-radius:14px;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(22,163,74,.3);transition:.15s}
+.bsv:active{transform:scale(.98)}
+.brs{width:100%;margin-top:10px;padding:12px;background:0 0;border:none;border-radius:12px;color:var(--tm);font-size:.88rem;font-weight:600;cursor:pointer}
+.brs:hover{background:#27272a;color:#fff}
+</style></head><body>
+<div class="box"><div class="hdr"><div class="badge">Produktion</div><h1>KTS Stückzahl Rechner</h1></div><div class="cnt">
+<div class="fg"><label>Soll-Stückzahl</label><input type="number" id="soll" inputmode="numeric" placeholder="z. B. 500" oninput="calc()"></div>
+<div class="fg"><label>Leistungsgeminderte (Standardwert 100%)</label>
+<div class="frow"><button type="button" class="fbtn" id="b70" onclick="setF(70)">70 %</button><button type="button" class="fbtn" id="b80" onclick="setF(80)">80 %</button><input type="number" id="fak" inputmode="decimal" placeholder="anderer Wert" oninput="onF()"></div></div>
+<div class="fg"><label>Gefertigte Teile</label><input type="number" id="ist" inputmode="numeric" placeholder="z. B. 300" oninput="calc()"></div>
+<div class="res"><div class="lbl">Erreichte Leistung</div><div class="val" id="erg">0,0 %</div><div class="pw"><div class="pb" id="bar"></div></div><div class="st" id="stat"></div></div>
+<button class="bsw" id="swBtn" onclick="tSw()">Neue Anlage</button>
+<div class="sws" id="swSec"><div class="fg" style="margin:0"><label>Neue Anlage Soll-Stückzahl</label><input type="number" id="nSoll" inputmode="numeric" placeholder="z. B. 400" oninput="calc()"></div>
+<div class="swr"><div class="lbl">Noch zu fertigende Teile (neue Anlage)</div><div class="swv" id="rStk">0 Stk.</div><div class="st" id="swDet" style="font-size:.85rem"></div></div></div>
+<button class="bsv" onclick="saveImg()">📸 Ergebnis als Bild speichern</button>
+<button class="brs" onclick="rst()">Alle Eingaben löschen</button>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+function setF(v){$('fak').value=($('fak').value==v)?'':v;updB();calc()}
+function onF(){let v=parseFloat($('fak').value);if(v>100)$('fak').value=100;if(v<0)$('fak').value=0;updB();calc()}
+function updB(){let v=parseFloat($('fak').value);$('b70').classList.toggle('act',v===70);$('b80').classList.toggle('act',v===80)}
+function tSw(){const o=$('swSec').style.display==='block';$('swSec').style.display=o?'none':'block';if(!o){$('nSoll').focus();calc()}}
+function col(p){if(p<25)return'#ef4444';if(p<50){let t=(p-25)/25;return`rgb(${Math.round(239+t*11)},${Math.round(68+t*136)},${Math.round(68-t*47)})`}if(p<100){let t=(p-50)/50;return`rgb(${Math.round(250-t*216)},${Math.round(204-t*7)},${Math.round(21+t*73)})`}return'#22c55e'}
+function getF(){let v=parseFloat($('fak').value);return(!v||v<=0)?100:v}
+function calc(){let s=parseFloat($('soll').value),i=parseFloat($('ist').value),f=getF(),m=f<100,p=0,ok=0;if(!s||s<=0){$('erg').textContent='0,0 %';$('erg').style.color='var(--t)';$('bar').style.width='0%';$('stat').textContent=''}else{let z=Math.ceil(s*f/100),st=m?`<span class="hy">Neues Soll (${f} %): ${z} Stk.</span>`:`Vorgabe (100 %): <strong>${z} Stk.</strong>`;if(isNaN(i)){$('erg').textContent='0,0 %';$('erg').style.color='var(--t)';$('bar').style.width='0%';$('stat').innerHTML=st}else{ok=1;p=(i/z)*100;let c=col(p);$('erg').textContent=p.toFixed(1).replace('.',',')+' %';$('erg').style.color=c;$('bar').style.width=Math.min(p,100)+'%';$('bar').style.backgroundColor=c;$('stat').innerHTML=i>=z?`${st}<br>Ziel erreicht: <strong>${i} / ${z} Stk.</strong>${i>z?` (+${i-z} Stk.)`:''}`:`${st}<br>${m?`<span class="hy">Noch zu fertigen: ${z-i} Stk.</span>`:`Noch zu fertigen: <strong>${z-i} Stk.</strong>`}`}}let ns=parseFloat($('nSoll').value);if(!ok||!ns||ns<=0){$('rStk').textContent='0 Stk.';$('rStk').className='swv';$('rStk').style.color='#f4f4f5';$('swDet').textContent='';return}let nz=Math.ceil(ns*f/100),nt=m?`<span class="hy">Neues Soll (${f} %): ${nz} Stk.</span>`:`Vorgabe neue Anlage (100 %): <strong>${nz} Stk.</strong>`;if(p>=100){$('rStk').textContent='0 Stk.';$('rStk').className='swv';$('rStk').style.color='#22c55e';$('swDet').innerHTML=`${nt}<br>Tagesziel bereits erreicht!`;return}let rp=100-p,rs=Math.ceil(nz*rp/100);$('rStk').textContent=rs+' Stk.';$('rStk').className=m?'swv hyl':'swv';$('rStk').style.color=m?'':'#f4f4f5';$('swDet').innerHTML=`${nt}<br>Restanteil (${rp.toFixed(1).replace('.',',')} %): <strong>${rs} Stk.</strong>`}
+function rst(){['soll','ist','fak','nSoll'].forEach(x=>$(x).value='');updB();calc()}
+function saveImg(){let d=new Date(),ds=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear(),sw=$('swSec').style.display==='block'&&parseFloat($('nSoll').value)>0,c=document.createElement('canvas');c.width=640;c.height=sw?720:540;let x=c.getContext('2d');x.fillStyle='#09090b';x.fillRect(0,0,c.width,c.height);x.fillStyle='#141417';x.fillRect(24,24,592,c.height-48);x.fillStyle='#27272a';x.fillRect(24,24,592,96);x.fillStyle='#fff';x.font='bold 26px sans-serif';x.fillText('KTS Stückzahl Rechner',52,68);x.fillStyle='#d4d4d8';x.font='16px sans-serif';x.fillText('Datum: '+ds+'  |  '+d.toTimeString().slice(0,5)+' Uhr',52,98);x.fillStyle='#fafafa';x.font='21px sans-serif';x.fillText('Soll-Stückzahl: '+($('soll').value||'0')+' Stk.',52,165);x.fillText('Leistungsgeminderte: '+getF()+' %',52,202);x.fillText('Gefertigte Teile: '+($('ist').value||'0')+' Stk.',52,239);x.fillStyle='#101013';x.fillRect(52,272,536,195);x.fillStyle='#a1a1aa';x.font='bold 17px sans-serif';x.fillText('ERREICHTE LEISTUNG',76,306);x.fillStyle=$('erg').style.color||'#fff';x.font='bold 52px sans-serif';x.fillText($('erg').textContent,76,368);x.fillStyle='#27272a';x.fillRect(76,390,488,16);x.fillStyle=$('bar').style.backgroundColor||'#ef4444';x.fillRect(76,390,488*(parseFloat($('bar').style.width)||0)/100,16);x.fillStyle='#e4e4e7';x.font='bold 18px sans-serif';x.fillText($('stat').innerText.replace(/\n/g,'  |  '),76,444);if(sw){x.fillStyle='#202024';x.fillRect(52,494,536,165);x.fillStyle='#e4e4e7';x.font='bold 20px sans-serif';x.fillText('Neue Anlage (Soll: '+$('nSoll').value+' Stk.)',76,530);x.fillStyle='#fff';x.font='bold 34px sans-serif';x.fillText('Noch zu fertigen: '+$('rStk').textContent,76,578);x.fillStyle='#d4d4d8';x.font='17px sans-serif';x.fillText($('swDet').innerText.replace(/\n/g,'  |  '),76,620)}let a=document.createElement('a');a.download='KTS Stückzahl '+ds+'.png';a.href=c.toDataURL('image/png');a.click()}
+</script></body></html>
